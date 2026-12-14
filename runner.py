@@ -104,7 +104,8 @@ async def fetch_feed(session, src, sem):
 class Discord:
     def __init__(self, session):
         self.s = session
-        self.h = {"Authorization": f"Bot {TOKEN}"}
+        self.h = {"Authorization": f"Bot {TOKEN}",
+                  "User-Agent": "DiscordBot (https://github.com/gdf-news-bot, 1.0)"}
 
     async def call(self, method, path, **kw):
         for _ in range(4):
